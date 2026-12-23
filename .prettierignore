@@ -1,0 +1,13 @@
+.next
+node_modules
+package-lock.json
+src/lib/api-types.ts
+.agents
+.claude
+.devcontainer
+plan.md
+AGENTS.md
+skills-lock.json
+playwright-report
+test-results
+public/maplibre
