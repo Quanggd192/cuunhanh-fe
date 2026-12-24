@@ -71,7 +71,7 @@ export function SearchView() {
           onSelect={setActiveId}
         />
       </div>
-      <div className="flex min-h-0 flex-col lg:border-r lg:border-line">
+      <div className="flex min-h-0 flex-col bg-white lg:border-r lg:border-line">
         <form
           aria-label="Bộ lọc"
           className="grid grid-cols-2 gap-2 border-b border-line p-4"

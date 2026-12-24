@@ -52,12 +52,12 @@ export function Dashboard() {
       <label
         htmlFor="duty"
         className={cn(
-          "flex cursor-pointer items-center justify-between gap-6 rounded-lg p-5 transition-colors sm:p-7",
+          "flex cursor-pointer items-center justify-between gap-6 rounded-2xl p-6 transition-colors sm:p-7",
           p.onDuty ? "bg-duty text-white" : "bg-mist",
         )}
       >
         <span>
-          <span className="sign-type block text-2xl sm:text-3xl">{p.onDuty ? "Đang trực" : "Đang nghỉ"}</span>
+          <span className="display block text-2xl sm:text-3xl">{p.onDuty ? "Đang trực" : "Đang nghỉ"}</span>
           <span id="duty-note">
             {p.onDuty
               ? `Khách trong ${p.radiusKm} km quanh bạn đang thấy bạn.`
@@ -71,13 +71,13 @@ export function Dashboard() {
           checked={p.onDuty}
           disabled={setDuty.isPending || p.status !== "approved"}
           onCheckedChange={(v) => void toggle(v)}
-          className="h-10 w-18 data-[state=checked]:bg-sign [&>span]:size-8 [&>span]:data-[state=checked]:translate-x-8 [&>span]:data-[state=checked]:bg-foreground"
+          className="h-10 w-18 data-[state=checked]:bg-white [&>span]:size-8 [&>span]:data-[state=checked]:translate-x-8 [&>span]:data-[state=checked]:bg-duty"
         />
       </label>
 
       <section>
         <div className="flex items-center justify-between gap-4">
-          <h2 className="text-xl font-bold">Yêu cầu đang chờ báo giá</h2>
+          <h2 className="text-xl font-semibold">Yêu cầu đang chờ báo giá</h2>
           <Button asChild variant="ghost" size="sm">
             <Link href="/tho/yeu-cau-gan-day">Xem tất cả</Link>
           </Button>

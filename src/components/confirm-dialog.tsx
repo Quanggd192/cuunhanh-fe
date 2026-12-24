@@ -24,7 +24,7 @@ export function ConfirmDialog({ title, description, confirm, danger, trigger, on
             <Button variant="outline">Quay lại</Button>
           </DialogClose>
           <Button
-            variant={danger ? "urgent" : "primary"}
+            variant={danger ? "danger" : "primary"}
             pending={pending}
             onClick={async () => {
               setPending(true);

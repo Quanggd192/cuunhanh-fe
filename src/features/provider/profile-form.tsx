@@ -81,13 +81,13 @@ function Form({ me }: { me?: ProviderMe }) {
               key={c.slug}
               className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-mist px-3 font-medium has-checked:bg-primary has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
             >
-              <input type="checkbox" value={c.slug} className="size-4 accent-sign" {...form.register("categories")} />
+              <input type="checkbox" value={c.slug} className="size-4 accent-white" {...form.register("categories")} />
               {c.name}
             </label>
           ))}
         </div>
         {errors.categories && (
-          <p role="alert" className="mt-2 text-sm font-medium text-urgent">
+          <p role="alert" className="mt-2 text-sm font-medium text-danger">
             {errors.categories.message}
           </p>
         )}

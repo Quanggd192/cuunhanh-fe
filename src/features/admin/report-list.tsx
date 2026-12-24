@@ -18,7 +18,7 @@ function Row({ report: r }: { report: Report }) {
   return (
     <li className="grid gap-4 py-5 md:grid-cols-[1fr_auto]">
       <div>
-        <h3 className="text-lg font-bold">{r.reason}</h3>
+        <h3 className="text-lg font-semibold">{r.reason}</h3>
         <p className="text-muted">
           {r.reporterName} báo cáo thợ <b className="text-foreground">{r.providerName}</b>,{" "}
           {formatRelative(r.createdAt).toLowerCase()}
@@ -34,7 +34,7 @@ function Row({ report: r }: { report: Report }) {
             danger
             onConfirm={() => act("suspend", `Đã tạm khoá ${r.providerName}`)}
             trigger={
-              <Button variant="urgent" aria-label={`Tạm khoá ${r.providerName}`}>
+              <Button variant="danger" aria-label={`Tạm khoá ${r.providerName}`}>
                 Tạm khoá thợ
               </Button>
             }
@@ -64,7 +64,7 @@ export function ReportList() {
   return (
     <>
       <PageTitle>Báo cáo vi phạm</PageTitle>
-      <h2 className="text-xl font-bold">Chưa xử lý ({open.length})</h2>
+      <h2 className="text-xl font-semibold">Chưa xử lý ({open.length})</h2>
       {open.length ? (
         <ul className="mt-2 divide-y divide-line border-y border-line">
           {open.map((r) => (
@@ -78,7 +78,7 @@ export function ReportList() {
       )}
       {closed.length > 0 && (
         <>
-          <h2 className="mt-10 text-xl font-bold">Đã xử lý</h2>
+          <h2 className="mt-10 text-xl font-semibold">Đã xử lý</h2>
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {closed.map((r) => (
               <Row key={r.id} report={r} />

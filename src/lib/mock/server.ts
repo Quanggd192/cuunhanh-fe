@@ -30,7 +30,7 @@ import {
   PRICES,
 } from "./seed";
 
-const DB_KEY = "cn-mock-db-v1";
+const DB_KEY = "cn-mock-db-v2";
 const REFRESH_KEY = "cn-mock-refresh";
 const UNLOCK_FEE = "10000";
 const REQUEST_TTL = 30 * 60_000;
@@ -400,7 +400,15 @@ const routes: Record<string, Handler> = {
   "get /listings/:id": ({ db, id }) => found(db.listings.find((l) => l.id === id && visible(db, l.providerId))),
   "post /listings": ({ db, provider, body }) => {
     const p = provider();
-    const listing = { ...(body as ListingInput), id: uid("l"), providerId: p.id, providerName: p.name, area: p.area };
+    const listing = {
+      ...(body as ListingInput),
+      id: uid("l"),
+      providerId: p.id,
+      providerName: p.name,
+      providerRating: p.rating,
+      providerReviewCount: p.reviewCount,
+      area: p.area,
+    };
     db.listings.push(listing);
     return listing;
   },
@@ -507,6 +515,9 @@ const routes: Record<string, Handler> = {
     c.db.reviews.push(review);
     p.rating = Math.round(((p.rating * p.reviewCount + rating) / (p.reviewCount + 1)) * 10) / 10;
     p.reviewCount += 1;
+    for (const l of c.db.listings) {
+      if (l.providerId === p.id) Object.assign(l, { providerRating: p.rating, providerReviewCount: p.reviewCount });
+    }
     r.reviewed = true;
     return review;
   },

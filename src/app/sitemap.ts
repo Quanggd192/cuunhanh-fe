@@ -9,6 +9,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: site },
     { url: `${site}/tim-kiem` },
+    { url: `${site}/ve-chung-toi` },
+    { url: `${site}/ho-tro` },
     ...categories.map((c) => ({ url: `${site}/danh-muc/${c.slug}` })),
   ];
 }

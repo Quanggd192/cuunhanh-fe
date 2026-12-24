@@ -16,7 +16,7 @@ export const ListSkeleton = ({ rows = 3, className = "h-28" }: { rows?: number; 
 );
 
 export const Empty = ({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) => (
-  <div className="rounded-lg bg-mist px-5 py-8">
+  <div className="rounded-2xl bg-mist px-6 py-8">
     <p className="text-lg font-bold">{title}</p>
     {children && <div className="mt-1 max-w-prose text-muted">{children}</div>}
     {action && <div className="mt-4">{action}</div>}
@@ -24,7 +24,7 @@ export const Empty = ({ title, children, action }: { title: string; children?: R
 );
 
 export const LoadError = ({ error, retry }: { error: unknown; retry?: () => void }) => (
-  <div role="alert" className="rounded-lg border-2 border-urgent px-5 py-5">
+  <div role="alert" className="rounded-lg border-2 border-danger px-5 py-5">
     <p className="font-semibold">{errorMessage(error)}</p>
     {retry && (
       <Button variant="outline" size="sm" className="mt-3" onClick={retry}>
@@ -45,7 +45,7 @@ export const PageTitle = ({
 }) => (
   <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
     <div>
-      <h1 className="sign-type text-2xl text-primary sm:text-3xl">{children}</h1>
+      <h1 className="display text-3xl">{children}</h1>
       {note && <p className="mt-1 max-w-prose text-muted">{note}</p>}
     </div>
     {action}

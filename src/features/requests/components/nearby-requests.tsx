@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { SignBoard } from "@/components/sign-board";
+import { CategoryArt } from "@/components/category-art";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
 import { Empty, ListSkeleton, LoadError, PageTitle } from "@/components/ui/states";
@@ -65,10 +65,12 @@ function RequestItem({ request: r, now }: { request: NearbyRequest; now: number 
   return (
     <li className="py-5">
       <div className="flex gap-4">
-        <SignBoard slug={r.category} name={nameOf(r.category)} className="h-16 w-28 shrink-0" />
+        <CategoryArt slug={r.category} className="size-14" />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap justify-between gap-x-4">
-            <b className="text-lg">Cách {formatDistance(r.distanceM)}</b>
+            <b className="text-lg">
+              {nameOf(r.category)}, cách {formatDistance(r.distanceM)}
+            </b>
             <span className="text-sm text-muted">
               {open ? (
                 <>
@@ -168,7 +170,7 @@ export function NearbyRequests() {
         Yêu cầu gần bạn
       </PageTitle>
       {me?.status === "approved" && !me.onDuty && (
-        <p className="mb-4 rounded-lg bg-sign px-4 py-3 font-medium">
+        <p className="mb-4 rounded-lg bg-notice px-4 py-3 font-medium">
           Bạn đang nghỉ nên không được báo khi có yêu cầu mới.{" "}
           <Link href="/tho/bang-dieu-khien" className="font-bold underline underline-offset-4">
             Bật trực

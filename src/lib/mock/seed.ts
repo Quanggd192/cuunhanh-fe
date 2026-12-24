@@ -234,6 +234,8 @@ export function createSeed(now = Date.now()): Db {
         id: `l-${id}-${k}`,
         providerId: id,
         providerName: name,
+        providerRating: rating,
+        providerReviewCount: reviewCount,
         area: `${area.name}, ${area.city}`,
         category: c,
         title: TITLES[c][i % 2],

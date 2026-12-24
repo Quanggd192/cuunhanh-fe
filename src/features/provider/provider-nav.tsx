@@ -24,7 +24,7 @@ function StatusNotice() {
     suspended: "Tài khoản thợ đang bị tạm khoá sau khi có báo cáo vi phạm, nên chưa nhận việc được.",
   }[p.status];
   return (
-    <p role="status" className="mb-6 rounded-lg bg-sign px-4 py-3 font-medium">
+    <p role="status" className="mb-6 rounded-lg bg-notice px-4 py-3 font-medium">
       {text}
     </p>
   );

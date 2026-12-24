@@ -72,7 +72,7 @@ export function WalletView() {
           </form>
         </div>
         <section>
-          <h2 className="mb-2 text-xl font-bold">Lịch sử giao dịch</h2>
+          <h2 className="mb-2 text-xl font-semibold">Lịch sử giao dịch</h2>
           {w.transactions.length === 0 ? (
             <p className="text-muted">Chưa có giao dịch nào.</p>
           ) : (

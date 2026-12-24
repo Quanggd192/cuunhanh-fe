@@ -10,7 +10,7 @@ import { formatDistance, formatPriceRange, formatVnd } from "@/lib/format";
 import { useSession } from "@/lib/session";
 import type { Listing, Provider } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { SignBoard } from "./sign-board";
+import { CategoryArt } from "./category-art";
 import { Button, type buttonVariants } from "./ui/button";
 import { Rating } from "./ui/stars";
 import type { VariantProps } from "class-variance-authority";
@@ -27,14 +27,21 @@ export const DutyStatus = ({ onDuty }: { onDuty: boolean }) => (
   </span>
 );
 
-export function ProviderSign({ categories, className }: { categories: string[]; className?: string }) {
-  const nameOf = useCategoryName();
+/** Chưa có ảnh đại diện từ BE nên dùng chữ cái đầu của tên, nền theo nghề chính. */
+export function ProviderAvatar({ provider: p, className }: { provider: Provider; className?: string }) {
   return (
-    <SignBoard
-      slug={categories[0]}
-      name={nameOf(categories[0])}
-      className={cn("h-12 w-20 shrink-0 sm:h-14 sm:w-24", className)}
-    />
+    <span
+      aria-hidden
+      className={cn(
+        "relative flex size-14 shrink-0 items-center justify-center rounded-full bg-[#e3e3ef] text-xl font-semibold text-[#3a3b52]",
+        className,
+      )}
+    >
+      {p.name.trim().split(/\s+/).at(-1)?.[0]?.toUpperCase()}
+      {p.onDuty && (
+        <span className="absolute right-[4%] bottom-[4%] size-[22%] rounded-full border-2 border-white bg-duty" />
+      )}
+    </span>
   );
 }
 
@@ -42,10 +49,10 @@ export function ProviderRow({
   provider: p,
   active,
   category,
-  flush,
+  card,
 }: {
   provider: Provider;
-  flush?: boolean;
+  card?: boolean;
   active?: boolean;
   category?: string;
 }) {
@@ -59,15 +66,16 @@ export function ProviderRow({
       href={`/tho/${p.id}`}
       className={cn(
         "flex gap-3 px-4 py-4 hover:bg-mist sm:gap-4",
-        flush && "px-0 sm:px-2",
+        card &&
+          "h-full rounded-2xl border border-line bg-white p-4 transition-shadow hover:bg-white hover:shadow-card sm:p-5",
         active && "bg-mist shadow-[inset_4px_0_0_var(--color-primary)]",
       )}
     >
-      <ProviderSign categories={shown} />
+      <ProviderAvatar provider={p} />
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-lg leading-snug font-bold">{p.name}</h3>
-          {p.distanceM !== undefined && <span className="shrink-0 font-bold">{formatDistance(p.distanceM)}</span>}
+          <h3 className="text-lg leading-snug font-semibold">{p.name}</h3>
+          {p.distanceM !== undefined && <span className="shrink-0 font-semibold">{formatDistance(p.distanceM)}</span>}
         </div>
         <p className="text-muted">{shown.map(nameOf).join(", ")}</p>
         <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -80,17 +88,16 @@ export function ProviderRow({
 }
 
 export function ListingRow({ listing: l, showProvider }: { listing: Listing; showProvider?: boolean }) {
-  const nameOf = useCategoryName();
   return (
     <Link href={`/dich-vu/${l.id}`} className="flex gap-4 py-4 hover:bg-mist">
       {l.images[0] ? (
-        <img src={l.images[0]} alt="" loading="lazy" className="h-20 w-28 shrink-0 rounded-sm object-cover" />
+        <img src={l.images[0]} alt="" loading="lazy" className="size-20 shrink-0 rounded-xl object-cover" />
       ) : (
-        <SignBoard slug={l.category} name={nameOf(l.category)} className="h-20 w-28 shrink-0" />
+        <CategoryArt photo slug={l.category} className="size-20" />
       )}
       <div className="min-w-0">
-        <h3 className="font-bold">{l.title}</h3>
-        <p className="font-semibold text-primary">{formatPriceRange(l.priceFrom, l.priceTo)}</p>
+        <h3 className="font-semibold">{l.title}</h3>
+        <p className="font-medium text-primary">{formatPriceRange(l.priceFrom, l.priceTo)}</p>
         <p className="text-sm text-muted">
           {showProvider
             ? `${l.providerName}, ${l.area}`

@@ -63,10 +63,16 @@ export function TabBar() {
             aria-current={href === current ? "page" : undefined}
             className={cn(
               "relative flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs font-semibold text-muted aria-[current]:text-primary",
-              urgent && "bg-urgent text-white aria-[current]:text-white",
+              urgent && "text-urgent aria-[current]:text-urgent",
             )}
           >
-            <Icon className="size-6" aria-hidden />
+            {urgent ? (
+              <span className="-mt-6 flex size-13 items-center justify-center rounded-full border-4 border-white bg-urgent text-white">
+                <Icon className="size-6" aria-hidden />
+              </span>
+            ) : (
+              <Icon className="size-6" aria-hidden />
+            )}
             {label}
             {href === "/tin-nhan" && (
               <span className="absolute top-1.5 left-1/2 ml-2">

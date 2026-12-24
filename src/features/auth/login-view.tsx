@@ -41,7 +41,7 @@ export function LoginView() {
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-10">
-      <h1 className="sign-type text-3xl text-primary">{sent ? "Nhập mã OTP" : "Đăng nhập"}</h1>
+      <h1 className="display text-3xl">{sent ? "Nhập mã OTP" : "Đăng nhập"}</h1>
       {sent ? (
         <CodeStep
           phone={sent.phone}
@@ -55,7 +55,7 @@ export function LoginView() {
       )}
       {IS_MOCK && !sent && (
         <section className="mt-8 rounded-lg bg-mist p-4">
-          <h2 className="font-bold">Tài khoản dùng thử</h2>
+          <h2 className="font-semibold">Tài khoản dùng thử</h2>
           <p className="mt-1 text-sm text-muted">
             Đang chạy với dữ liệu mẫu, mã OTP luôn là 123456. Mở hai tab để đóng cả vai khách lẫn vai thợ.
           </p>

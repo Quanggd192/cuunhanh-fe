@@ -146,7 +146,7 @@ export function MyListings() {
                       .catch((e) => toast.error(errorMessage(e)))
                   }
                   trigger={
-                    <Button variant="ghost" size="sm" className="text-urgent" aria-label={`Xoá ${l.title}`}>
+                    <Button variant="ghost" size="sm" className="text-danger" aria-label={`Xoá ${l.title}`}>
                       <Trash2 /> Xoá
                     </Button>
                   }

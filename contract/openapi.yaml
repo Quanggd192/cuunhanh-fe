@@ -600,12 +600,14 @@ components:
       allOf:
         - $ref: "#/components/schemas/ListingInput"
         - type: object
-          required: [id, providerId, providerName, area]
+          required: [id, providerId, providerName, providerRating, providerReviewCount, area]
           properties:
             {
               id: { type: string },
               providerId: { type: string },
               providerName: { type: string },
+              providerRating: { type: number },
+              providerReviewCount: { type: integer },
               area: { type: string },
             }
     Review:

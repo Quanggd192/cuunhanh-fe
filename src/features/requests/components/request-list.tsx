@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { SignBoard } from "@/components/sign-board";
+import { CategoryArt } from "@/components/category-art";
 import { Button } from "@/components/ui/button";
 import { Empty, ListSkeleton, LoadError, PageTitle } from "@/components/ui/states";
 import { useCategoryName } from "@/features/catalog/queries";
@@ -31,9 +31,10 @@ export function RequestList() {
         <ul className="divide-y divide-line border-y border-line">
           {data.map((r) => (
             <li key={r.id} className="relative flex gap-4 py-4 hover:bg-mist">
-              <SignBoard slug={r.category} name={nameOf(r.category)} className="h-16 w-28 shrink-0" />
+              <CategoryArt slug={r.category} className="size-14" />
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <b className="font-semibold">{nameOf(r.category)}</b>
                   <StatusBadge status={r.status} />
                   <span className="text-sm text-muted">{formatRelative(r.createdAt)}</span>
                 </div>

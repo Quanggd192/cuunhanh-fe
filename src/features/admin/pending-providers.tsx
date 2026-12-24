@@ -31,7 +31,7 @@ export function PendingProviders() {
           {data.map((p) => (
             <li key={p.id} className="grid gap-4 py-5 md:grid-cols-[1fr_auto]">
               <div>
-                <h2 className="text-lg font-bold">{p.name}</h2>
+                <h2 className="text-lg font-semibold">{p.name}</h2>
                 <p>{p.categories.map(nameOf).join(", ")}</p>
                 <p className="text-muted">
                   {p.area}, bán kính {p.radiusKm} km. Số điện thoại {p.phone}. Gửi{" "}
@@ -50,7 +50,7 @@ export function PendingProviders() {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-2 font-semibold text-urgent">Chưa gửi giấy tờ xác minh</p>
+                  <p className="mt-2 font-semibold text-danger">Chưa gửi giấy tờ xác minh</p>
                 )}
               </div>
               <div className="flex items-start gap-2">
@@ -113,7 +113,7 @@ export function PendingProviders() {
                 />
               )}
             </Field>
-            <Button type="submit" variant="urgent" className="w-full" pending={decide.isPending}>
+            <Button type="submit" variant="danger" className="w-full" pending={decide.isPending}>
               Từ chối hồ sơ
             </Button>
           </form>

@@ -55,7 +55,7 @@ export function PlaceField({
     >
       <DialogTrigger
         className={cn(
-          "flex h-12 w-full items-center gap-2 rounded-lg border border-[#8794bb] bg-white px-3 text-left text-foreground hover:bg-mist",
+          "flex h-12 w-full items-center gap-2 rounded-lg border border-control bg-white px-3 text-left text-foreground hover:bg-mist",
           className,
         )}
         aria-label={`Vị trí: ${value.label}. Bấm để đổi`}

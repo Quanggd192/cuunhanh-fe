@@ -1,7 +1,7 @@
 import { Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const starClass = (on: boolean) => cn("fill-current", on ? "text-[#e0a800]" : "text-[#cdd7ec]");
+const starClass = (on: boolean) => cn("fill-current", on ? "text-star" : "text-line");
 
 export const Rating = ({ value, count }: { value: number; count: number }) =>
   count === 0 ? (

@@ -69,9 +69,9 @@ describe("luồng khẩn cấp", () => {
 
   it("hết tiền thì báo 402 bằng tiếng Việt", async () => {
     await login("0900000002");
-    const db = JSON.parse(localStorage.getItem("cn-mock-db-v1")!);
+    const db = JSON.parse(localStorage.getItem("cn-mock-db-v2")!);
     db.ledger = [];
-    localStorage.setItem("cn-mock-db-v1", JSON.stringify(db));
+    localStorage.setItem("cn-mock-db-v2", JSON.stringify(db));
     const error = await api.post("/requests/{id}/unlock", { path: { id: "rq-a" } }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ApiError);
     expect((error as ApiError).message).toMatch(/Nạp thêm/);

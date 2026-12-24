@@ -5,6 +5,7 @@ import { Toaster } from "sonner";
 import { ApiError, refreshSession } from "@/lib/api-client";
 import { SESSION_HINT_COOKIE } from "@/lib/config";
 import { useLocation } from "@/lib/location";
+import { useSaved } from "@/lib/saved";
 import { useSession } from "@/lib/session";
 import { RealtimeBridge } from "./realtime";
 
@@ -24,6 +25,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void useLocation.persist.rehydrate();
+    void useSaved.persist.rehydrate();
     if (document.cookie.includes(`${SESSION_HINT_COOKIE}=1`)) void refreshSession();
     else useSession.setState({ status: "guest" });
   }, []);

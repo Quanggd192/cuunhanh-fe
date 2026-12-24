@@ -1535,6 +1535,8 @@ export interface components {
             id: string;
             providerId: string;
             providerName: string;
+            providerRating: number;
+            providerReviewCount: number;
             area: string;
         };
         Review: {

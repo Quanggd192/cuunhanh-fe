@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ChatButton, DutyStatus } from "@/components/provider-parts";
-import { SignBoard } from "@/components/sign-board";
+import { CategoryArt } from "@/components/category-art";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/stars";
 import { ListSkeleton, LoadError } from "@/components/ui/states";
@@ -15,7 +15,7 @@ function ProviderCard({ id }: { id: string }) {
   if (!p) return null;
   return (
     <div className="mt-6 border-t border-line pt-5">
-      <p className="text-lg font-bold">{p.name}</p>
+      <p className="text-lg font-semibold">{p.name}</p>
       <div className="mt-1 flex flex-wrap gap-x-4">
         <DutyStatus onDuty={p.onDuty} />
         <Rating value={p.rating} count={p.reviewCount} />
@@ -67,16 +67,16 @@ export function ListingView({ id, listing }: { id: string; listing?: Listing }) 
             )}
           </>
         ) : (
-          <SignBoard slug={l.category} name={nameOf(l.category)} className="aspect-[16/9] w-full" />
+          <CategoryArt photo slug={l.category} className="aspect-[16/9] w-full rounded-2xl" iconClassName="size-32" />
         )}
-        <h2 className="mt-8 text-xl font-bold">Mô tả</h2>
+        <h2 className="mt-8 text-xl font-semibold">Mô tả</h2>
         <p className="mt-2 max-w-prose whitespace-pre-line">{l.description}</p>
       </div>
       <div className="lg:sticky lg:top-24 lg:self-start">
         <Link href={`/danh-muc/${l.category}`} className="font-semibold text-primary underline underline-offset-4">
           {nameOf(l.category)}
         </Link>
-        <h1 className="mt-2 text-3xl font-bold">{l.title}</h1>
+        <h1 className="mt-2 display text-3xl sm:text-4xl">{l.title}</h1>
         <dl className="mt-5 space-y-3">
           <div>
             <dt className="text-muted">Giá tham khảo</dt>

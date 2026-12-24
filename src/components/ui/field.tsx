@@ -2,7 +2,7 @@ import { type ComponentProps, type ReactNode, useId } from "react";
 import { cn } from "@/lib/utils";
 
 const control =
-  "w-full rounded-lg border border-[#8794bb] bg-white px-3 text-base text-foreground placeholder:text-[#6a759b] aria-invalid:border-2 aria-invalid:border-urgent";
+  "w-full rounded-lg border border-control bg-white px-3 text-base text-foreground placeholder:text-[#66797c] aria-invalid:border-2 aria-invalid:border-danger";
 
 export const Input = ({ className, ...p }: ComponentProps<"input">) => (
   <input className={cn(control, "h-12", className)} {...p} />
@@ -36,7 +36,7 @@ export function Field({ label, hint, error, className, children }: FieldProps) {
         <p
           id={`${id}-note`}
           role={error ? "alert" : undefined}
-          className={cn("text-sm", error ? "font-medium text-urgent" : "text-muted")}
+          className={cn("text-sm", error ? "font-medium text-danger" : "text-muted")}
         >
           {note}
         </p>

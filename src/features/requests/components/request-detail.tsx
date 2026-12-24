@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { LocationPicker } from "@/components/map";
-import { DutyStatus, ProviderSign } from "@/components/provider-parts";
-import { SignBoard } from "@/components/sign-board";
+import { DutyStatus, ProviderAvatar } from "@/components/provider-parts";
+import { CategoryArt } from "@/components/category-art";
 import { Button } from "@/components/ui/button";
 import { Rating } from "@/components/ui/stars";
 import { Empty, ListSkeleton, LoadError } from "@/components/ui/states";
@@ -87,7 +87,7 @@ export function OfferList({
             className={cn("grid gap-x-4 gap-y-3 px-2 py-4 sm:grid-cols-[1fr_auto]", canAccept && "arrive")}
           >
             <div className="flex gap-4">
-              <ProviderSign categories={o.provider.categories} className="hidden sm:flex" />
+              <ProviderAvatar provider={o.provider} className="hidden sm:flex" />
               <div>
                 <Link href={`/tho/${o.provider.id}`} className="text-lg font-bold underline-offset-4 hover:underline">
                   {o.provider.name}
@@ -126,8 +126,10 @@ function Matched({ request: r, offer }: { request: ServiceRequest; offer: Offer 
   const complete = useCompleteRequest();
   const p = offer.provider;
   return (
-    <section className="rounded-lg border-2 border-primary p-5">
-      <h2 className="text-xl font-bold">{r.status === "matched" ? `${p.name} đang tới` : `${p.name} đã làm xong`}</h2>
+    <section className="rounded-2xl bg-mist p-6">
+      <h2 className="text-xl font-semibold">
+        {r.status === "matched" ? `${p.name} đang tới` : `${p.name} đã làm xong`}
+      </h2>
       <p className="mt-1">
         Giá đã chốt <b>{formatVnd(offer.price)}</b>
         {r.status === "matched" && (
@@ -151,7 +153,7 @@ function Matched({ request: r, offer }: { request: ServiceRequest; offer: Offer 
           />
         )}
         {r.status === "completed" && !r.reviewed && (
-          <Button asChild variant="sign">
+          <Button asChild variant="primary">
             <Link href={`/danh-gia/${r.id}`}>Đánh giá thợ</Link>
           </Button>
         )}
@@ -201,7 +203,7 @@ export function RequestDetail({ id }: { id: string }) {
 
         {!accepted && (
           <section>
-            <h2 aria-live="polite" className="mb-3 text-xl font-bold">
+            <h2 aria-live="polite" className="mb-3 text-xl font-semibold">
               {offers.data?.length ? `${offers.data.length} báo giá` : "Báo giá"}
             </h2>
             {offers.isError ? (
@@ -240,7 +242,10 @@ export function RequestDetail({ id }: { id: string }) {
       </div>
 
       <aside className="space-y-4">
-        <SignBoard slug={r.category} name={nameOf(r.category)} className="h-20 w-full" />
+        <div className="flex items-center gap-3">
+          <CategoryArt slug={r.category} className="size-14" />
+          <p className="text-xl font-semibold">{nameOf(r.category)}</p>
+        </div>
         <p>
           <b>{r.address}</b>
           <br />
@@ -264,7 +269,7 @@ export function RequestDetail({ id }: { id: string }) {
             danger
             onConfirm={() => cancel.mutateAsync(r.id).catch(onError)}
             trigger={
-              <Button variant="ghost" className="-ml-4 text-urgent">
+              <Button variant="ghost" className="-ml-4 text-danger">
                 Huỷ yêu cầu
               </Button>
             }

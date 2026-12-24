@@ -1,49 +1,46 @@
 "use client";
-import { Search, Siren } from "lucide-react";
-import Link from "next/link";
+import { ArrowRight, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { useLocation } from "@/lib/location";
+import { toast } from "sonner";
+import { guessCategory } from "@/lib/categories";
 import type { Category } from "@/lib/types";
-import { PlaceField } from "./place-field";
-import { Button } from "./ui/button";
-import { Select } from "./ui/field";
 
 export function HomeSearch({ categories }: { categories: Category[] }) {
   const router = useRouter();
-  const { place, setPlace } = useLocation();
-  const [category, setCategory] = useState("");
   return (
-    <>
-      {/* action và name giúp form chạy được cả khi JavaScript chưa nạp xong trên mạng chậm */}
-      <form
-        action="/tim-kiem"
-        className="mt-6 grid gap-3 rounded-lg bg-white p-3 text-foreground sm:grid-cols-2 sm:p-4"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const q = new URLSearchParams({ lat: String(place.lat), lng: String(place.lng), r: "5" });
-          if (category) q.set("category", category);
-          router.push(`/tim-kiem?${q}`);
-        }}
+    // action giúp form vẫn mở được trang tìm kiếm khi JavaScript chưa nạp xong trên mạng chậm
+    <form
+      role="search"
+      action="/tim-kiem"
+      className="mt-6 flex max-w-2xl items-center rounded-full bg-white p-1 text-foreground has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-primary"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const text = String(new FormData(e.currentTarget).get("q")).trim();
+        const category = guessCategory(text, categories);
+        if (text && !category) toast.info(`Chưa có nghề khớp với "${text}". Đang hiện mọi thợ gần bạn.`);
+        router.push(category ? `/tim-kiem?category=${category}` : "/tim-kiem");
+      }}
+    >
+      <Search aria-hidden className="ml-4 size-5 shrink-0 sm:size-6" />
+      <input
+        name="q"
+        aria-label="Bạn cần dịch vụ gì?"
+        list="nghe"
+        autoComplete="off"
+        placeholder="Bạn cần dịch vụ gì? (ví dụ: sửa khoá, vá xe...)"
+        className="h-12 min-w-0 flex-1 bg-transparent px-3 text-base outline-none text-ellipsis placeholder:text-[#6b6d82]"
+      />
+      <datalist id="nghe">
+        {categories.map((c) => (
+          <option key={c.slug} value={c.name} />
+        ))}
+      </datalist>
+      <button
+        type="submit"
+        className="flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white hover:bg-primary-dark sm:px-6"
       >
-        <Select name="category" aria-label="Cần thợ gì" value={category} onChange={(e) => setCategory(e.target.value)}>
-          <option value="">Mọi loại thợ</option>
-          {categories.map((c) => (
-            <option key={c.slug} value={c.slug}>
-              {c.name}
-            </option>
-          ))}
-        </Select>
-        <PlaceField value={place} onChange={setPlace} />
-        <Button type="submit" variant="sign" size="lg" className="sm:col-span-2">
-          <Search /> Tìm thợ
-        </Button>
-      </form>
-      <Button asChild variant="urgent" size="lg" className="mt-3 w-full border-2 border-white">
-        <Link href="/yeu-cau/moi">
-          <Siren /> Cần gấp, gọi thợ tới ngay
-        </Link>
-      </Button>
-    </>
+        Tìm kiếm <ArrowRight aria-hidden className="hidden size-5 sm:block" />
+      </button>
+    </form>
   );
 }

@@ -53,7 +53,7 @@ export function ChatThread({ id }: { id: string }) {
         <Link href="/tin-nhan" aria-label="Về danh sách tin nhắn" className="rounded-lg p-2.5 hover:bg-mist md:hidden">
           <ArrowLeft className="size-5" />
         </Link>
-        <h2 className="truncate px-1 text-lg font-bold">{conv?.peerName}</h2>
+        <h2 className="truncate px-1 text-lg font-semibold">{conv?.peerName}</h2>
         {conv?.peerProviderId && (
           <Button asChild variant="ghost" size="sm" className="ml-auto">
             <Link href={`/tho/${conv.peerProviderId}`}>Xem hồ sơ</Link>

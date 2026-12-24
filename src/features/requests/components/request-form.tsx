@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { ImageUpload } from "@/components/image-upload";
 import { LocationPicker } from "@/components/map";
 import { PlaceField } from "@/components/place-field";
-import { SignBoard } from "@/components/sign-board";
+import { CategoryArt } from "@/components/category-art";
 import { Button } from "@/components/ui/button";
 import { Field, Select, Textarea } from "@/components/ui/field";
 import { PageTitle } from "@/components/ui/states";
@@ -49,7 +49,7 @@ export function RequestForm({ initialCategory }: { initialCategory: string }) {
           {categories?.map((c) => (
             <label
               key={c.slug}
-              className="relative cursor-pointer rounded-sm outline-offset-2 has-checked:outline-4 has-checked:outline-primary has-focus-visible:outline-4 has-focus-visible:outline-foreground"
+              className="relative flex cursor-pointer items-center gap-3 rounded-2xl border border-line p-3 font-medium hover:bg-mist has-checked:border-primary has-checked:bg-mist has-checked:ring-2 has-checked:ring-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-primary"
             >
               <input
                 type="radio"
@@ -58,12 +58,13 @@ export function RequestForm({ initialCategory }: { initialCategory: string }) {
                 aria-label={c.name}
                 {...form.register("category")}
               />
-              <SignBoard slug={c.slug} name={c.name} className="h-18 w-full" />
+              <CategoryArt slug={c.slug} className="size-11" iconClassName="size-6" />
+              <span aria-hidden>{c.name}</span>
             </label>
           ))}
         </div>
         {errors.category && (
-          <p id="category-error" role="alert" className="mt-2 text-sm font-medium text-urgent">
+          <p id="category-error" role="alert" className="mt-2 text-sm font-medium text-danger">
             {errors.category.message}
           </p>
         )}

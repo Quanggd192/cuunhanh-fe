@@ -34,7 +34,7 @@ export default function LocationPicker({
       <Marker
         longitude={lng}
         latitude={lat}
-        color="#c8102e"
+        color="#d81616"
         draggable={!!onChange}
         onDragEnd={(e) => onChange?.({ lat: e.lngLat.lat, lng: e.lngLat.lng })}
       />

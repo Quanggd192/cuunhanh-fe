@@ -12,9 +12,9 @@ export function ChatShell({ children }: { children: ReactNode }) {
   const { id } = useParams<{ id?: string }>();
   const { data, isError, error, refetch } = useConversations();
   return (
-    <div className="mx-auto grid w-full max-w-6xl flex-1 md:h-[calc(100dvh-4rem)] md:flex-none md:grid-cols-[21rem_1fr] md:border-x md:border-line">
+    <div className="mx-auto grid w-full max-w-6xl flex-1 bg-white md:h-[calc(100dvh-4rem)] md:flex-none md:grid-cols-[21rem_1fr] md:border-x md:border-line">
       <div className={cn("min-h-0 overflow-y-auto md:block md:border-r md:border-line", id && "hidden")}>
-        <h1 className="sign-type px-4 pt-6 pb-3 text-2xl text-primary">Tin nhắn</h1>
+        <h1 className="display px-4 pt-6 pb-3 text-2xl text-primary">Tin nhắn</h1>
         {isError ? (
           <div className="p-4">
             <LoadError error={error} retry={() => void refetch()} />

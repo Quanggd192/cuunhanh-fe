@@ -1,6 +1,6 @@
 "use client";
 import { LocationPicker } from "@/components/map";
-import { ChatButton, DutyStatus, ListingRow, ProviderSign } from "@/components/provider-parts";
+import { ChatButton, DutyStatus, ListingRow, ProviderAvatar } from "@/components/provider-parts";
 import { Rating, StarRow } from "@/components/ui/stars";
 import { ListSkeleton, LoadError } from "@/components/ui/states";
 import { formatRelative } from "@/lib/format";
@@ -38,9 +38,9 @@ export function ProviderView({
     <div className="page grid gap-10 py-8 lg:grid-cols-[1fr_22rem]">
       <div>
         <header className="flex flex-col gap-5 sm:flex-row">
-          <ProviderSign categories={p.categories} className="h-24 w-40" />
+          <ProviderAvatar provider={p} className="size-24 text-4xl" />
           <div>
-            <h1 className="text-3xl font-bold">{p.name}</h1>
+            <h1 className="display text-3xl sm:text-4xl">{p.name}</h1>
             <p className="text-lg text-muted">{p.categories.map(nameOf).join(", ")}</p>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
               <DutyStatus onDuty={p.onDuty} />
@@ -52,7 +52,7 @@ export function ProviderView({
         <p className="mt-6 max-w-prose text-lg">{p.bio}</p>
         <ChatButton providerId={p.id} className="mt-6 w-full sm:w-auto lg:hidden" />
 
-        <h2 className="mt-10 text-xl font-bold">Dịch vụ</h2>
+        <h2 className="mt-10 text-xl font-semibold">Dịch vụ</h2>
         {listings.data?.length ? (
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {listings.data.map((l) => (
@@ -65,7 +65,7 @@ export function ProviderView({
           <p className="mt-2 text-muted">Thợ chưa đăng dịch vụ nào. Nhắn tin để hỏi giá.</p>
         )}
 
-        <h2 className="mt-10 text-xl font-bold">Đánh giá của khách</h2>
+        <h2 className="mt-10 text-xl font-semibold">Đánh giá của khách</h2>
         {reviews.data?.length ? (
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {reviews.data.map((r) => (
@@ -87,7 +87,7 @@ export function ProviderView({
       </div>
       <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <ChatButton providerId={p.id} className="hidden w-full lg:inline-flex" />
-        <h2 className="text-xl font-bold">Khu vực phục vụ</h2>
+        <h2 className="text-xl font-semibold">Khu vực phục vụ</h2>
         <p>
           {p.area}, trong bán kính {p.radiusKm} km
         </p>

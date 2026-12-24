@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type MapRef, Marker } from "react-map-gl/maplibre";
 import Supercluster from "supercluster";
-import { signFor } from "@/lib/categories";
+import { lookOf } from "@/lib/categories";
 import { circleBounds, type LatLng } from "@/lib/geo";
 import type { Provider } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -74,7 +74,7 @@ export default function ProviderMap({
                     duration: 400,
                   })
                 }
-                className="flex size-11 items-center justify-center rounded-full border-3 border-white bg-primary font-bold text-white"
+                className="flex size-11 items-center justify-center rounded-full border-3 border-white bg-primary font-semibold text-white shadow-card"
               >
                 {count}
               </button>
@@ -82,7 +82,7 @@ export default function ProviderMap({
           );
         }
         const p = (point.properties as { provider: Provider }).provider;
-        const sign = signFor(category && p.categories.includes(category) ? category : p.categories[0]);
+        const look = lookOf(category && p.categories.includes(category) ? category : p.categories[0]);
         const active = p.id === activeId;
         return (
           <Marker key={p.id} longitude={pLng} latitude={pLat} anchor="bottom" style={{ zIndex: active ? 2 : 1 }}>
@@ -92,15 +92,15 @@ export default function ProviderMap({
               aria-pressed={active}
               onClick={() => onSelect(p.id)}
               className={cn(
-                "relative flex size-10 items-center justify-center rounded-sm border-2 transition-transform",
+                "relative flex size-10 items-center justify-center rounded-full border-2 shadow-card transition-transform",
                 active && "scale-130",
                 !p.onDuty && "opacity-65",
               )}
-              style={{ backgroundColor: sign.bg, color: sign.ink, borderColor: sign.ink }}
+              style={{ backgroundColor: "#1d1d29", color: "#fff", borderColor: active ? "#ff4b4b" : "#fff" }}
             >
-              <sign.icon className="size-5" aria-hidden />
+              <look.icon className="size-5" aria-hidden />
               {p.onDuty && (
-                <span className="absolute -top-1.5 -right-1.5 size-3.5 rounded-full border-2 border-white bg-duty" />
+                <span className="absolute -top-0.5 -right-0.5 size-3.5 rounded-full border-2 border-white bg-duty" />
               )}
             </button>
           </Marker>

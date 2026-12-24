@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { offerSchema } from "@/features/requests/schema";
 import { listingSchema } from "@/features/provider/schema";
 import { phoneSchema } from "@/features/auth/schema";
+import { guessCategory } from "./categories";
 import { formatCountdown, formatDistance, formatPriceRange, formatVnd, parseVnd } from "./format";
 import { circleBounds, circlePolygon, distanceMeters } from "./geo";
 import { safeNextPath } from "./utils";
@@ -67,4 +68,24 @@ it("chỉ quay lại đường dẫn nội bộ sau đăng nhập", () => {
   expect(safeNextPath("/yeu-cau/moi?category=va-xe", "/")).toBe("/yeu-cau/moi?category=va-xe");
   for (const bad of ["//evil.com", "/\\evil.com", "https://evil.com", null, ""])
     expect(safeNextPath(bad, "/")).toBe("/");
+});
+
+it("đoán đúng nghề từ câu nói thường ngày", () => {
+  const all = [
+    ["va-xe", "Vá xe"],
+    ["sua-khoa", "Sửa khoá"],
+    ["thong-cong", "Thông cống"],
+    ["sua-dien", "Sửa điện"],
+    ["sua-nuoc", "Sửa nước"],
+    ["may-lanh", "Máy lạnh"],
+    ["cuu-ho-o-to", "Cứu hộ ô tô"],
+    ["cua-cuon", "Cửa cuốn"],
+  ].map(([slug, name]) => ({ slug, name }));
+  const guess = (text: string) => guessCategory(text, all);
+  expect(guess("Sửa khóa")).toBe("sua-khoa");
+  expect(guess("quen chia khoa trong nha")).toBe("sua-khoa");
+  expect(guess("điều hoà không mát")).toBe("may-lanh");
+  expect(guess("ô tô hết ắc quy")).toBe("cuu-ho-o-to");
+  expect(guess("sửa điện thoại")).toBeUndefined();
+  expect(guess("")).toBeUndefined();
 });

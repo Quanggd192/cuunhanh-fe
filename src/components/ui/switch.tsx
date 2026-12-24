@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export const Switch = ({ className, ...props }: ComponentProps<typeof Radix.Root>) => (
   <Radix.Root
     className={cn(
-      "inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-[#7683ab] p-1 transition-colors disabled:opacity-55 data-[state=checked]:bg-duty",
+      "inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-[#7d9194] p-1 transition-colors disabled:opacity-55 data-[state=checked]:bg-duty",
       className,
     )}
     {...props}
