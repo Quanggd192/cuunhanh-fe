@@ -1,0 +1,759 @@
+# Hợp đồng TẠM do FE soạn trong lúc chờ Swagger của cuunhanh-api.
+# Khi BE có Swagger: `OPENAPI_URL=http://localhost:3000/docs-json npm run gen:api`.
+openapi: 3.0.3
+info: { title: CứuNhanh API, version: 0.1.0 }
+paths:
+  /auth/otp/request:
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                { schema: { type: object, required: [phone], properties: { phone: { type: string } } } },
+            },
+        }
+      responses: { "204": { description: OK } }
+  /auth/otp/verify:
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [phone, code],
+                      properties: { phone: { type: string }, code: { type: string } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } },
+        }
+  /auth/refresh:
+    post:
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } },
+        }
+  /auth/logout:
+    post: { responses: { "204": { description: OK } } }
+  /categories:
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Category" } } } },
+            },
+        }
+  /providers:
+    get:
+      parameters:
+        - { in: query, name: category, schema: { type: string } }
+        - { in: query, name: lat, required: true, schema: { type: number } }
+        - { in: query, name: lng, required: true, schema: { type: number } }
+        - { in: query, name: r, description: Bán kính theo km, schema: { type: number } }
+        - { in: query, name: onDuty, schema: { type: boolean } }
+        - { in: query, name: minRating, schema: { type: number } }
+        - { in: query, name: cursor, schema: { type: string } }
+        - { in: query, name: limit, schema: { type: integer } }
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ProviderPage" } } },
+            },
+        }
+    post:
+      description: Khách đăng ký làm thợ, hồ sơ ở trạng thái chờ duyệt
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/ProviderInput" } } } }
+      responses:
+        {
+          "201":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Session" } } } },
+        }
+  /providers/{id}:
+    get:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Provider" } } } },
+        }
+  /providers/{id}/reviews:
+    get:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Review" } } } },
+            },
+        }
+  /provider/me:
+    get:
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ProviderMe" } } } },
+        }
+    patch:
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/ProviderInput" } } } }
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ProviderMe" } } } },
+        }
+  /provider/me/duty:
+    put:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [onDuty],
+                      properties: { onDuty: { type: boolean }, lat: { type: number }, lng: { type: number } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/ProviderMe" } } } },
+        }
+  /listings:
+    get:
+      parameters:
+        - { in: query, name: providerId, schema: { type: string } }
+        - { in: query, name: category, schema: { type: string } }
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Listing" } } } },
+            },
+        }
+    post:
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/ListingInput" } } } }
+      responses:
+        {
+          "201":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Listing" } } } },
+        }
+  /listings/{id}:
+    parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+    get:
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Listing" } } } },
+        }
+    patch:
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/ListingInput" } } } }
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Listing" } } } },
+        }
+    delete: { responses: { "204": { description: OK } } }
+  /requests:
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                {
+                  application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ServiceRequest" } } },
+                },
+            },
+        }
+    post:
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/RequestInput" } } } }
+      responses:
+        {
+          "201":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } },
+            },
+        }
+  /requests/nearby:
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                {
+                  application/json: { schema: { type: array, items: { $ref: "#/components/schemas/NearbyRequest" } } },
+                },
+            },
+        }
+  /requests/{id}:
+    get:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } },
+            },
+        }
+  /requests/{id}/cancel:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } },
+            },
+        }
+  /requests/{id}/complete:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } },
+            },
+        }
+  /requests/{id}/offers:
+    parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Offer" } } } },
+            },
+        }
+    post:
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/OfferInput" } } } }
+      responses:
+        {
+          "201": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Offer" } } } },
+          "409": { description: Đã báo giá },
+        }
+  /requests/{id}/unlock:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/NearbyRequest" } } },
+            },
+          "402": { description: Hết credit },
+        }
+  /requests/{id}/review:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [rating, comment],
+                      properties: { rating: { type: integer }, comment: { type: string } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          "201":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Review" } } } },
+        }
+  /offers/{id}/accept:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/ServiceRequest" } } },
+            },
+        }
+  /conversations:
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Conversation" } } } },
+            },
+        }
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                { schema: { type: object, required: [providerId], properties: { providerId: { type: string } } } },
+            },
+        }
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content: { application/json: { schema: { $ref: "#/components/schemas/Conversation" } } },
+            },
+        }
+  /conversations/{id}/messages:
+    parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Message" } } } },
+            },
+        }
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json: { schema: { type: object, required: [body], properties: { body: { type: string } } } },
+            },
+        }
+      responses:
+        {
+          "201":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Message" } } } },
+        }
+  /conversations/{id}/read:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      responses: { "204": { description: OK } }
+  /wallet:
+    get:
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Wallet" } } } },
+        }
+  /wallet/topup:
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                { schema: { type: object, required: [amount], properties: { amount: { type: string } } } },
+            },
+        }
+      responses:
+        {
+          "200":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Wallet" } } } },
+        }
+  /uploads/presign:
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [filename, contentType],
+                      properties: { filename: { type: string }, contentType: { type: string } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                {
+                  application/json:
+                    {
+                      schema:
+                        {
+                          type: object,
+                          required: [uploadUrl, fileUrl],
+                          properties: { uploadUrl: { type: string }, fileUrl: { type: string } },
+                        },
+                    },
+                },
+            },
+        }
+  /reports:
+    post:
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [providerId, reason, detail],
+                      properties: { providerId: { type: string }, reason: { type: string }, detail: { type: string } },
+                    },
+                },
+            },
+        }
+      responses:
+        {
+          "201":
+            { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Report" } } } },
+        }
+  /admin/providers:
+    get:
+      description: Hồ sơ thợ đang chờ duyệt
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/ProviderMe" } } } },
+            },
+        }
+  /admin/providers/{id}/decision:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [approve],
+                      properties: { approve: { type: boolean }, reason: { type: string } },
+                    },
+                },
+            },
+        }
+      responses: { "204": { description: OK } }
+  /admin/reports:
+    get:
+      responses:
+        {
+          "200":
+            {
+              description: OK,
+              content:
+                { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Report" } } } },
+            },
+        }
+  /admin/reports/{id}/resolve:
+    post:
+      parameters: [{ in: path, name: id, required: true, schema: { type: string } }]
+      requestBody:
+        {
+          content:
+            {
+              application/json:
+                {
+                  schema:
+                    {
+                      type: object,
+                      required: [action],
+                      properties: { action: { type: string, enum: [dismiss, suspend] } },
+                    },
+                },
+            },
+        }
+      responses: { "204": { description: OK } }
+components:
+  schemas:
+    Money: { type: string, description: Số tiền VND dạng chuỗi (bigint), example: "250000" }
+    Role: { type: string, enum: [customer, provider, admin] }
+    User:
+      type: object
+      required: [id, phone, name, role]
+      properties:
+        {
+          id: { type: string },
+          phone: { type: string },
+          name: { type: string },
+          role: { $ref: "#/components/schemas/Role" },
+          providerId: { type: string },
+        }
+    Session:
+      type: object
+      required: [accessToken, user]
+      properties: { accessToken: { type: string }, user: { $ref: "#/components/schemas/User" } }
+    Category:
+      type: object
+      required: [slug, name, description]
+      properties: { slug: { type: string }, name: { type: string }, description: { type: string } }
+    Provider:
+      type: object
+      required: [id, name, bio, categories, lat, lng, area, radiusKm, onDuty, rating, reviewCount, jobCount]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        bio: { type: string }
+        categories: { type: array, items: { type: string } }
+        lat: { type: number }
+        lng: { type: number }
+        area: { type: string }
+        radiusKm: { type: number }
+        onDuty: { type: boolean }
+        rating: { type: number }
+        reviewCount: { type: integer }
+        jobCount: { type: integer }
+        distanceM: { type: number, description: Chỉ có khi tìm theo vị trí }
+    ProviderPage:
+      type: object
+      required: [items, nextCursor, total]
+      properties:
+        {
+          items: { type: array, items: { $ref: "#/components/schemas/Provider" } },
+          nextCursor: { type: string, nullable: true },
+          total: { type: integer },
+        }
+    ProviderMe:
+      allOf:
+        - $ref: "#/components/schemas/Provider"
+        - type: object
+          required: [status, phone, documents, createdAt]
+          properties:
+            {
+              status: { type: string, enum: [pending, approved, rejected, suspended] },
+              rejectReason: { type: string },
+              phone: { type: string },
+              documents: { type: array, items: { type: string } },
+              createdAt: { type: string },
+            }
+    ProviderInput:
+      type: object
+      required: [name, bio, categories, lat, lng, area, radiusKm, documents]
+      properties:
+        {
+          name: { type: string },
+          bio: { type: string },
+          categories: { type: array, items: { type: string } },
+          lat: { type: number },
+          lng: { type: number },
+          area: { type: string },
+          radiusKm: { type: number },
+          documents: { type: array, items: { type: string } },
+        }
+    ListingInput:
+      type: object
+      required: [title, description, category, priceFrom, priceTo, travelFee, images]
+      properties:
+        {
+          title: { type: string },
+          description: { type: string },
+          category: { type: string },
+          priceFrom: { $ref: "#/components/schemas/Money" },
+          priceTo: { $ref: "#/components/schemas/Money" },
+          travelFee: { $ref: "#/components/schemas/Money" },
+          images: { type: array, items: { type: string } },
+        }
+    Listing:
+      allOf:
+        - $ref: "#/components/schemas/ListingInput"
+        - type: object
+          required: [id, providerId, providerName, providerRating, providerReviewCount, area]
+          properties:
+            {
+              id: { type: string },
+              providerId: { type: string },
+              providerName: { type: string },
+              providerRating: { type: number },
+              providerReviewCount: { type: integer },
+              area: { type: string },
+            }
+    Review:
+      type: object
+      required: [id, authorName, rating, comment, createdAt]
+      properties:
+        {
+          id: { type: string },
+          authorName: { type: string },
+          rating: { type: integer },
+          comment: { type: string },
+          createdAt: { type: string },
+        }
+    RequestInput:
+      type: object
+      required: [category, description, images, lat, lng, address, radiusKm]
+      properties:
+        {
+          category: { type: string },
+          description: { type: string },
+          images: { type: array, items: { type: string } },
+          lat: { type: number },
+          lng: { type: number },
+          address: { type: string },
+          radiusKm: { type: number },
+        }
+    RequestStatus: { type: string, enum: [open, matched, completed, cancelled, expired] }
+    ServiceRequest:
+      allOf:
+        - $ref: "#/components/schemas/RequestInput"
+        - type: object
+          required: [id, status, createdAt, expiresAt, offerCount, reviewed]
+          properties:
+            {
+              id: { type: string },
+              status: { $ref: "#/components/schemas/RequestStatus" },
+              createdAt: { type: string },
+              expiresAt: { type: string },
+              offerCount: { type: integer },
+              acceptedOfferId: { type: string },
+              conversationId: { type: string },
+              reviewed: { type: boolean },
+            }
+    NearbyRequest:
+      type: object
+      description: Yêu cầu nhìn từ phía thợ; contact và vị trí chính xác chỉ có sau khi mở khoá
+      required: [id, category, description, images, area, distanceM, status, createdAt, expiresAt, unlockFee, unlocked]
+      properties:
+        id: { type: string }
+        category: { type: string }
+        description: { type: string }
+        images: { type: array, items: { type: string } }
+        area: { type: string }
+        distanceM: { type: number }
+        status: { $ref: "#/components/schemas/RequestStatus" }
+        createdAt: { type: string }
+        expiresAt: { type: string }
+        unlockFee: { $ref: "#/components/schemas/Money" }
+        unlocked: { type: boolean }
+        contact:
+          {
+            type: object,
+            required: [name, phone, address, lat, lng],
+            properties:
+              {
+                name: { type: string },
+                phone: { type: string },
+                address: { type: string },
+                lat: { type: number },
+                lng: { type: number },
+              },
+          }
+        myOffer: { $ref: "#/components/schemas/Offer" }
+    OfferInput:
+      type: object
+      required: [price, etaMinutes, note]
+      properties:
+        { price: { $ref: "#/components/schemas/Money" }, etaMinutes: { type: integer }, note: { type: string } }
+    Offer:
+      allOf:
+        - $ref: "#/components/schemas/OfferInput"
+        - type: object
+          required: [id, requestId, provider, status, createdAt]
+          properties:
+            {
+              id: { type: string },
+              requestId: { type: string },
+              provider: { $ref: "#/components/schemas/Provider" },
+              status: { type: string, enum: [pending, accepted, declined] },
+              createdAt: { type: string },
+            }
+    Conversation:
+      type: object
+      required: [id, peerName, unread, updatedAt]
+      properties:
+        {
+          id: { type: string },
+          peerName: { type: string },
+          peerProviderId: { type: string },
+          lastMessage: { type: string },
+          unread: { type: integer },
+          peerReadAt: { type: string },
+          updatedAt: { type: string },
+        }
+    Message:
+      type: object
+      required: [id, conversationId, senderId, body, createdAt]
+      properties:
+        {
+          id: { type: string },
+          conversationId: { type: string },
+          senderId: { type: string },
+          body: { type: string },
+          createdAt: { type: string },
+        }
+    WalletTransaction:
+      type: object
+      required: [id, amount, balanceAfter, kind, note, createdAt]
+      properties:
+        {
+          id: { type: string },
+          amount: { $ref: "#/components/schemas/Money" },
+          balanceAfter: { $ref: "#/components/schemas/Money" },
+          kind: { type: string, enum: [topup, unlock] },
+          note: { type: string },
+          createdAt: { type: string },
+        }
+    Wallet:
+      type: object
+      required: [balance, transactions]
+      properties:
+        {
+          balance: { $ref: "#/components/schemas/Money" },
+          transactions: { type: array, items: { $ref: "#/components/schemas/WalletTransaction" } },
+        }
+    Report:
+      type: object
+      required: [id, providerId, providerName, reporterName, reason, detail, status, createdAt]
+      properties:
+        {
+          id: { type: string },
+          providerId: { type: string },
+          providerName: { type: string },
+          reporterName: { type: string },
+          reason: { type: string },
+          detail: { type: string },
+          status: { type: string, enum: [open, dismissed, suspended] },
+          createdAt: { type: string },
+        }
